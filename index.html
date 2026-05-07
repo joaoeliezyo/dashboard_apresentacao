@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard de Eficiência Municipal</title>
+  
+  <!-- Google Fonts: Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- Choices.js (for premium multi-select) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+
+  <!-- PapaParse -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <header class="header">
+      <div class="header-title">
+        <i class="ph ph-chart-polar"></i>
+        <h1>Eficiência Municipal</h1>
+      </div>
+
+      <nav class="top-nav">
+        <a href="index.html" class="nav-link active">Visão Geral & Tabelas</a>
+        <a href="graficos.html" class="nav-link">Evolução Mensal</a>
+        <a href="constituidas.html" class="nav-link">Empresas Constituídas</a>
+        <a href="ativas.html" class="nav-link">Empresas Ativas</a>
+      </nav>
+      
+      <div class="filters">
+        <div class="filter-group">
+          <label for="regionFilter">Região</label>
+          <select id="regionFilter">
+            <option value="">Todas as Regiões</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="municipalityFilter">Município</label>
+          <select id="municipalityFilter">
+            <option value="">Todos os Municípios</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="monthFilter">Mês/Ano</label>
+          <select id="monthFilter" multiple>
+            <!-- Options dynamically populated -->
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-content">
+      <div id="loader" class="loader-container">
+        <div class="spinner"></div>
+        <p>Carregando dados...</p>
+      </div>
+
+      <div id="dashboard-grid" class="dashboard-grid hidden">
+        
+        <!-- SECTION 2: PONTUAÇÕES -->
+        <section class="dashboard-section section-pontuacoes">
+          <h2 class="section-title"><i class="ph ph-medal"></i> Pontuações</h2>
+          <div id="pontuacoes-container" class="pontuacoes-dynamic-grid">
+            <!-- Dynamic content injected by app.js -->
+          </div>
+        </section>
+
+        <!-- SECTION 3: TEMPOS -->
+        <section class="dashboard-section section-tempos">
+          <h2 class="section-title"><i class="ph ph-timer"></i> Análise de Tempos por Tipo de Documento</h2>
+          <div id="tempos-container" class="tempos-dynamic-grid">
+            <!-- Dynamic content injected by app.js -->
+          </div>
+        </section>
+
+        <!-- SECTION 4: ÍNDICE DE ATENDIMENTO -->
+        <section class="dashboard-section section-atendimento">
+          <h2 class="section-title"><i class="ph ph-trend-up"></i> Eficiência de Atendimento</h2>
+          <div class="cards-grid">
+            <div class="kpi-card">
+              <div class="kpi-icon"><i class="ph ph-tray-arrow-down"></i></div>
+              <div class="kpi-details">
+                <h3>Total Solicitado</h3>
+                <p id="kpi-atend-solicitado" class="kpi-value">-</p>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon green"><i class="ph ph-checks"></i></div>
+              <div class="kpi-details">
+                <h3>Total Atendido</h3>
+                <p id="kpi-atend-atendido" class="kpi-value">-</p>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon purple"><i class="ph ph-percent"></i></div>
+              <div class="kpi-details">
+                <h3>Taxa de Sucesso</h3>
+                <p id="kpi-atend-taxa" class="kpi-value">-</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: TABELA PONT. DOC HABILITADOS -->
+        <section class="dashboard-section section-tabelas">
+          <h2 class="section-title"><i class="ph ph-table"></i> Pontuação: Documentos Habilitados</h2>
+          <div class="table-container" id="table-pont-docs-container"></div>
+        </section>
+
+        <!-- SECTION 6: TABELA PONT. TEMPO ANÁLISE -->
+        <section class="dashboard-section section-tabelas">
+          <h2 class="section-title"><i class="ph ph-table"></i> Pontuação: Tempo de Análise</h2>
+          <div class="table-container" id="table-pont-tempo-container"></div>
+        </section>
+
+        <!-- SECTION 7: TABELA PONT. IND ATENDIMENTO -->
+        <section class="dashboard-section section-tabelas">
+          <h2 class="section-title"><i class="ph ph-table"></i> Pontuação: Índice de Atendimento</h2>
+          <div class="table-container" id="table-pont-ind-container"></div>
+        </section>
+
+        <!-- SECTION 6: TABELA TEMPOS -->
+        <section class="dashboard-section section-tabelas">
+          <h2 class="section-title"><i class="ph ph-table"></i> Dados de Tempos de Análise</h2>
+          <div class="table-container" id="table-tempos-container"></div>
+        </section>
+
+        <!-- SECTION 7: TABELA SOLICITAÇÕES -->
+        <section class="dashboard-section section-tabelas">
+          <h2 class="section-title"><i class="ph ph-table"></i> Dados de Solicitações x Atendimentos</h2>
+          <div class="table-container" id="table-solicitacoes-container"></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

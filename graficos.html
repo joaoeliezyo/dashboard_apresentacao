@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evolução Mensal - Dashboard de Eficiência Municipal</title>
+  
+  <!-- Google Fonts: Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- Choices.js (for premium multi-select) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+
+  <!-- PapaParse -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <header class="header">
+      <div class="header-title">
+        <i class="ph ph-chart-polar"></i>
+        <h1>Eficiência Municipal</h1>
+      </div>
+
+      <nav class="top-nav">
+        <a href="index.html" class="nav-link">Visão Geral & Tabelas</a>
+        <a href="graficos.html" class="nav-link active">Evolução Mensal</a>
+        <a href="constituidas.html" class="nav-link">Empresas Constituídas</a>
+        <a href="ativas.html" class="nav-link">Empresas Ativas</a>
+      </nav>
+      
+      <div class="filters">
+        <div class="filter-group">
+          <label for="regionFilter">Região</label>
+          <select id="regionFilter">
+            <option value="">Todas as Regiões</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="municipalityFilter">Município</label>
+          <select id="municipalityFilter">
+            <option value="">Todos os Municípios</option>
+          </select>
+        </div>
+        <!-- Month filter intentionally excluded for chronological evolution view -->
+      </div>
+    </header>
+
+    <main class="dashboard-content">
+      <div id="loader" class="loader-container">
+        <div class="spinner"></div>
+        <p>Carregando dados evolutivos...</p>
+      </div>
+
+      <div id="dashboard-grid" class="dashboard-grid hidden">
+        
+        <section class="dashboard-section">
+          <h2 class="section-title"><i class="ph ph-chart-line-up"></i> Evolução das Pontuações</h2>
+          <div style="position: relative; height: 400px; width: 100%;">
+            <canvas id="chartPontuacoes"></canvas>
+          </div>
+        </section>
+
+        <section class="dashboard-section">
+          <h2 class="section-title"><i class="ph ph-clock"></i> Evolução do Tempo de Análise (Horas)</h2>
+          <div style="position: relative; height: 400px; width: 100%;">
+            <canvas id="chartTempos"></canvas>
+          </div>
+        </section>
+
+        <section class="dashboard-section">
+          <h2 class="section-title"><i class="ph ph-chart-bar"></i> Volume de Solicitações vs Atendimentos</h2>
+          <div style="position: relative; height: 400px; width: 100%;">
+            <canvas id="chartAtendimentos"></canvas>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./graficos.js"></script>
+</body>
+</html>
